@@ -1,0 +1,72 @@
+num_parties: 5
+num_rounds: 200
+epochs_per_round: 1
+train_ratio: 0.6
+test_ratio: 0.4
+algorithm: "fedavg"
+
+model_name: "resnet18"
+dataset: "fer2013"
+
+partitioning: "iidk_without_res"
+dirichlet_alpha: 0.5
+
+participation_ratio: 1.0
+min_participants: 2
+max_participants: null
+
+poison_args:
+  enable_attack: true
+  attack_type: data_poisoning
+  attack_name: BadNets
+  malicious_client_percent: 10%
+  poison_rate: 0.4
+  source_label: 2
+  target_label: 7
+
+mia_args:
+  enable_attack: true
+  attacker_role: server
+  mia_name: Grad-Cosine
+  visibility: per_client_update
+  target_client: [0]
+  infer_rounds: [100]
+  metrics: [AUC, TPR]
+
+poison_frequency: 1
+enable_data_augmentation: false
+
+clean_label_eps: 2.3529
+clean_label_alpha: 0.0353
+clean_label_steps: 100
+clean_label_trigger_amp: 0.7
+clean_label_trigger_size: 4
+
+trigger_size: 5
+trigger_color: [255, 255, 255]
+trigger_position: "bottom_right"
+target_label: 7
+
+sign_flipping_scale: 1
+gaussian_noise_mean: 0.0
+gaussian_noise_std: 1.0
+gaussian_noise_scale: 0.1
+
+defense_method: null
+trim_ratio: 0.1
+krum_f: 1
+
+dp: false
+sigma: 0.1
+clipping_norm: 1.0
+
+batch_size: 128
+learning_rate: 0.001
+adam_beta1: 0.9
+adam_beta2: 0.999
+adam_eps: 1e-8
+weight_decay: 0.0001
+
+seed: 42
+device: "auto"
+output_dir: "results"
